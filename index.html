@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlanIA Docente | Unidad Educativa Boliviano Argentino</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="hero__overlay"></div>
+    <div class="hero__content">
+      <div class="brand-badge">UEBA · Innovación Educativa</div>
+      <h1>PlanIA Docente</h1>
+      <p class="hero__subtitle">
+        Plataforma institucional orientada a profesores de la <strong>Unidad Educativa Boliviano Argentino</strong>
+        para diseñar clases, objetivos, actividades, rúbricas, materiales, tareas y recursos de evaluación
+        desde 1ro de primaria hasta 6to de secundaria.
+      </p>
+      <div class="hero__meta">
+        <span>Didáctica</span>
+        <span>Planificación</span>
+        <span>Presentaciones</span>
+        <span>Evaluación</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <aside class="panel panel--sticky">
+      <h2>Datos de planificación</h2>
+      <form id="plannerForm" class="planner-form">
+        <label>
+          Nivel educativo
+          <select id="nivel" required>
+            <option value="">Seleccione...</option>
+            <option value="Primaria">Primaria</option>
+            <option value="Secundaria">Secundaria</option>
+          </select>
+        </label>
+
+        <label>
+          Curso / grado
+          <select id="grado" required>
+            <option value="">Seleccione...</option>
+          </select>
+        </label>
+
+        <label>
+          Área / asignatura
+          <input id="asignatura" type="text" placeholder="Ej.: Matemática, Lenguaje, Ciencias Sociales" required />
+        </label>
+
+        <label>
+          Tema o unidad
+          <input id="tema" type="text" placeholder="Ej.: Fracciones equivalentes" required />
+        </label>
+
+        <label>
+          Competencia principal
+          <textarea id="competencia" rows="2" placeholder="Capacidad o desempeño a desarrollar"></textarea>
+        </label>
+
+        <label>
+          Duración
+          <select id="duracion">
+            <option>45 minutos</option>
+            <option>90 minutos</option>
+            <option>2 periodos</option>
+            <option>1 semana</option>
+          </select>
+        </label>
+
+        <label>
+          Estilo didáctico
+          <select id="estilo">
+            <option>Participativo</option>
+            <option>ABP - Aprendizaje Basado en Proyectos</option>
+            <option>Gamificado</option>
+            <option>Colaborativo</option>
+            <option>Clase invertida</option>
+          </select>
+        </label>
+
+        <label>
+          Necesidad del docente
+          <textarea id="necesidad" rows="3" placeholder="Ej.: deseo una clase activa con ejemplos contextualizados, inclusión y evaluación formativa"></textarea>
+        </label>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn--primary">Generar planificación</button>
+          <button type="button" id="demoBtn" class="btn btn--secondary">Cargar ejemplo</button>
+          <button type="reset" class="btn btn--ghost">Limpiar</button>
+        </div>
+      </form>
+
+      <section class="tips">
+        <h3>Uso sugerido</h3>
+        <ul>
+          <li>Complete los datos institucionales y pedagógicos.</li>
+          <li>Genere la planificación automática base.</li>
+          <li>Revise cada pestaña y adapte el texto a su contexto real.</li>
+          <li>Use la opción imprimir para convertir a PDF desde el navegador.</li>
+        </ul>
+      </section>
+    </aside>
+
+    <section class="panel panel--main">
+      <div class="toolbar">
+        <div>
+          <h2>Resultado pedagógico</h2>
+          <p class="muted">Plantilla institucional editable y orientada a profesores.</p>
+        </div>
+        <div class="toolbar__actions">
+          <button class="btn btn--secondary" onclick="window.print()">Imprimir / Guardar PDF</button>
+        </div>
+      </div>
+
+      <nav class="tabs" id="tabs">
+        <button class="tab active" data-tab="resumen">Resumen</button>
+        <button class="tab" data-tab="planes">Plan de clase</button>
+        <button class="tab" data-tab="objetivos">Objetivos</button>
+        <button class="tab" data-tab="actividades">Actividades</button>
+        <button class="tab" data-tab="rubrica">Rúbrica</button>
+        <button class="tab" data-tab="materiales">Materiales</button>
+        <button class="tab" data-tab="contenido">Contenido explicativo</button>
+        <button class="tab" data-tab="diapositivas">Diapositivas</button>
+        <button class="tab" data-tab="cuestionario">Cuestionario</button>
+        <button class="tab" data-tab="tarjetas">Tarjetas</button>
+      </nav>
+
+      <div class="tab-content active" id="resumen"></div>
+      <div class="tab-content" id="planes"></div>
+      <div class="tab-content" id="objetivos"></div>
+      <div class="tab-content" id="actividades"></div>
+      <div class="tab-content" id="rubrica"></div>
+      <div class="tab-content" id="materiales"></div>
+      <div class="tab-content" id="contenido"></div>
+      <div class="tab-content" id="diapositivas"></div>
+      <div class="tab-content" id="cuestionario"></div>
+      <div class="tab-content" id="tarjetas"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>Unidad Educativa Boliviano Argentino</strong> · Prototipo institucional de planificación docente.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
